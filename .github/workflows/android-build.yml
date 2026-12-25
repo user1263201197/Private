@@ -1,0 +1,53 @@
+name: Build Android APK
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android Licenses
+        run: yes | sdkmanager --licenses || true
+
+      - name: Extract Project
+        run: |
+          ls -la
+          mkdir -p project
+          if ls *.zip 1> /dev/null 2>&1; then
+            unzip -q *.zip -d project
+          elif ls *.tar.gz 1> /dev/null 2>&1; then
+            tar -xzf *.tar.gz -C project
+          elif ls *.7z 1> /dev/null 2>&1; then
+            7z x *.7z -oproject
+          else
+            echo "未找到支持的压缩包"
+出口1
+Fi
+查找project-max depth4-name“gradlew”
+
+跑
+跑：|
+gradlew=$(查找项目名称“gradlew”|head-n1)
+和……一起：
+echo"未找到gradlew"
+出口1
+Fi
+CD"$(目录名"$gradlew")"
+chmod+x gradlew
+./gradlew装配调试
+
+-name：上传安全包装
+uses：操作/上载工件@v4
+和……一起：
+          姓名：app-debug-apk
+路径：project/**/build/outputs/apk/debug/*.apk
